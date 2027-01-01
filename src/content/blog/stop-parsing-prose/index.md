@@ -25,7 +25,7 @@ order: 5
 - A JSON Schema on the request, a machine-readable description of the fields and types the reply must have, is **a request, not a guarantee**. Not every model behind an endpoint honours it, and the ones that do not fail differently from each other.
 - So **the validator is the guarantee**, and it lives in your code beside the schema and the sentence explaining the schema. Split those three and they drift.
 - Write the validator by hand, because **its error messages are prompt text**. They go straight back to the model on the repair turn.
-- Repair works only if **the rejected answer stays in the transcript** next to the complaint about it. Retry without that and you get three identical failures.
+- Repair needs **the rejected answer in the transcript**, next to the complaint about it. It does not help if the reply was cut off: then the next one is cut off too.
 - `True` is an `int` in Python, so **a `line: int` check accepts `"line": true`** unless you say otherwise.
 
 ---
@@ -140,7 +140,7 @@ def describe_file(path: pathlib.Path, attempts: int = 3) -> FileReport:
     raise InvalidReport(f"attempts must be at least 1, got {attempts}")
 ```
 
-`describe_file`, added to `src/cartographer/agent.py`, starts a fresh transcript per file and sends the instruction, a label and the file's text with the schema attached. A valid reply returns records. An invalid one is logged, and the next turn carries the repair prompt with the validator's message filled in; on the last attempt the error is re-raised, and the final line only runs if `attempts` was zero. `main` now prints aligned rows and writes `maps/records.json`. The loop reuses the same `turn` that appends both sides of the exchange, so the rejected answer is still sitting in the transcript when the complaint arrives. That ordering is the whole mechanism. The model must see its own bad output immediately above the complaint; without it the correction has nothing to attach to, and you pay for three near-identical failures.
+`describe_file`, added to `src/cartographer/agent.py`, starts a fresh transcript per file and sends the instruction, a label and the file's text with the schema attached. A valid reply returns records. An invalid one is logged, and the next turn carries the repair prompt with the validator's message filled in; on the last attempt the error is re-raised, and the final line only runs if `attempts` was zero. `main` now prints aligned rows and writes `maps/records.json`. The loop reuses the same `turn` that appends both sides of the exchange, so the rejected answer is still sitting in the transcript when the complaint arrives. That ordering is the whole mechanism. The model must see its own bad output immediately above the complaint; without it the correction has nothing to attach to. (A reply that was cut off is another problem, and a repair does not solve it: see Day 28.)
 
 The test worth writing, in the replaced `tests/test_agent.py`, is not "does it retry". It is: the second request contains the bad answer at position `-2` and the complaint at `-1`; `tests/test_records.py` adds seven offline tests, one per malformed reply. [Today's dev notes](https://github.com/Harshavardhan17/cartographer/blob/main/docs/devnotes/day-04.md) explain every line.
 

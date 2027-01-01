@@ -116,7 +116,7 @@ Not never. It is right at the point where you are paying for something you have 
 | **Costs you** | boilerplate per feature | portability across providers | the shape of your program |
 | **Right when** | learning, or the loop *is* the product | one provider, production traffic | you need durability, branching and resumption, and know why |
 
-The third column becomes correct later in this series, when the agent has to survive a crash halfway through a scan and resume where it stopped. Writing that yourself is a bad use of a month. But arriving there having never seen the request means you cannot debug it, and you will need to.
+The third column becomes correct later in this series, when the agent has to survive a crash halfway through a scan and continue from the last finished step. Writing that yourself is a bad use of a month. But arriving there having never seen the request means you cannot debug it, and you will need to.
 
 ## It works, and I cannot tell if it is right
 

@@ -143,11 +143,11 @@ def dispatch(name: str, arguments: str) -> str:
 
 Every branch returns a string, and four of them describe things a model can do: it invents a tool that would be convenient, it truncates a JSON argument string, it passes `lines` to a function whose parameter is `end`, and it asks for a file that is not there.
 
-Each one comes back as a `tool` message the model reads and works around, usually on the next turn. Raise instead and one misspelled parameter throws away everything already read.
+Each one comes back as a `tool` message that the model can read and work around. Raise instead and one misspelled parameter throws away everything already read.
 
 The bare `except Exception` is deliberate and it is the one place in this repo where it belongs. A glob the model invented can make the filesystem walk itself raise, and the correct response to any tool failure is identical: tell the model, keep the loop alive. The error message is prompt text, so name the tool and say what was wrong.
 
-What is reachable at all is not the dispatcher's call either. It belongs in `resolve`, four lines in the tool module that join the requested path onto a sandbox root, resolve symlinks and `..`, and refuse anything that lands outside. A sandbox root is a boundary. A prompt asking the model to stay inside the repo is a preference. `tests/test_tools.py` checks the boundary and each dispatcher failure offline, and [today's dev notes](https://github.com/Harshavardhan17/cartographer/blob/main/docs/devnotes/day-06.md) explain every line.
+What is reachable at all is not the dispatcher's call either. It belongs in `resolve`, four lines in the tool module that join the requested path onto a sandbox root, resolve symlinks and `..`, and refuse anything that lands outside. (`list_files` did not go through it: Day 09 found that the pattern `../*` listed names from above the root, and fixed it.) A sandbox root is a boundary. A prompt asking the model to stay inside the repo is a preference. `tests/test_tools.py` checks the boundary and each dispatcher failure offline, and [today's dev notes](https://github.com/Harshavardhan17/cartographer/blob/main/docs/devnotes/day-06.md) explain every line.
 
 ## The loop has to be bounded twice
 

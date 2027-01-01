@@ -107,7 +107,7 @@ class Meter:
 
 Input and output are billed at different rates on every provider I have used, so a single total is not convertible into money. Keeping them apart also tells you which lever to pull: the transcript grows and every file gets re-sent, while the output stays a paragraph.
 
-The rates themselves come from environment variables and default to zero. No price literal goes into the source, because published rates change without anyone editing your repo, and a stale number in version control is worse than no number. On a free model the dollars are honestly zero and the token counts are still true, which is the point: tokens are the thing that runs out, against the window and against rate limits, long before money does.
+The rates themselves come from environment variables and default to zero. (That was a mistake: with a paid model and no rates set, the meter also says zero. Day 27 reads the cost from the provider's answer.) No price literal goes into the source, because published rates change without anyone editing your repo. The token counts are true either way, which is the point: tokens are the thing that runs out, against the window and against rate limits, long before money does.
 
 ## Three ways to make a repo fit
 
@@ -119,13 +119,13 @@ The rates themselves come from environment variables and default to zero. No pri
 
 The third column is the one this project needs, and not reluctantly. A map made from everything is not a map: it is the territory again. Choosing what matters is the actual product, and the constraint is what forces the design to be honest about it.
 
-My numbers for the pinned evaluation repositories live in `docs/measurements.md`, with a commit SHA beside each one (click 8.5.0 came to roughly half a million tokens), because a measurement against a moving branch is not a measurement and a blog post is the wrong place to freeze it.
+My numbers for the pinned evaluation repositories live in `docs/measurements.md`, with a commit SHA beside each one (click 8.5.0 came to roughly half a million tokens; that would fit once into the model used since Day 07, which takes 1,000,000, and it would still be sent again with every request), because a measurement against a moving branch is not a measurement and a blog post is the wrong place to freeze it.
 
 ## What I'd do
 
 1. **Measure before you design.** A few seconds of `len()` will tell you whether the architecture you are imagining is even legal.
 2. **Calibrate against the model you call.** Two samples, subtract, never a folk constant and never another vendor's tokenizer.
-3. **Keep prices out of source.** Environment variables, defaulting to zero.
+3. **Keep prices out of source.** Read the cost from the provider's answer, and treat an unknown price as a paid one.
 4. **Print the meter on every run**, including free-tier runs. The habit is the point.
 5. **Treat selection as the feature.** The moment you accept the agent must choose what to read, tools stop being a convenience and become the product.
 

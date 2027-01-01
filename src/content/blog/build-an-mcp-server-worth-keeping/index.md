@@ -90,7 +90,7 @@ async def map_repo(root: str, max_turns: int) -> str:
     return await asyncio.to_thread(attempt, rendered_map, target, budget)
 ```
 
-The tool checks the key first, resolves `root` to an absolute path and refuses anything that is not a directory, all before a cent is spent. `attempt` is yesterday's shared helper. It now also passes on a provider error, such as a rate limit, and a map that never became valid JSON, which is how my Day 08 run ended. Otherwise the SDK would hide the reason.
+The tool checks the key first, resolves `root` to an absolute path and refuses anything that is not a directory, all before a cent is spent. `attempt` is the shared helper from Day 10. It now also passes on a provider error, such as a rate limit, and a map that never became valid JSON, which is how my Day 08 run ended. Otherwise the SDK would hide the reason.
 
 `MAPPING` is a `threading.Lock` held by the worker thread, because two concurrent maps would fight over `tools.SANDBOX`, and a cancelled call stops the coroutine, not the thread. The lock only orders maps against maps. A cheap call that lands mid-map is still answered about the mapped repository; I checked, and it is. The `finally` limits that to the length of the run.
 

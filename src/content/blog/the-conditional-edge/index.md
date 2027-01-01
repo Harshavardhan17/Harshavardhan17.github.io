@@ -8,7 +8,7 @@ order: 18
 ---
 *My agent wrote a map of a Python library and listed 35 important symbols, each with a file and a line. Seven of them were in files it had never opened.*
 
-*I sent it back to look. Three of the seven names were wrong, and two of the line numbers were wrong as well.*
+*I sent it back to look. Two of the seven line numbers were wrong.*
 
 *The interesting part is who decided to send it back. Not the model. It had marked everything it wrote as high confidence.*
 
@@ -102,10 +102,10 @@ So no fresh scan has gone back yet. For the third row I put Day 16's real map in
 
 The follow-up took five requests and read all four files. I checked what it reported against click's source:
 
-- The map said `click.echo` is at line 70 of `utils.py`. The function is called `echo`, and it is at line 252.
-- The map said `click.get_current_context` is at line 42 of `globals.py`. It is `get_current_context`, at line 20.
-- The map said `click.prompt`. The function is called `prompt`.
-- The other four, all exceptions, had the right names and lines.
+- The map said `click.echo` is at line 70 of `utils.py`. The function is at line 252. (Line 70 is where another file, `__init__.py`, imports it.)
+- The map said `click.get_current_context` is at line 42 of `globals.py`. It is at line 20. (Line 42 is where `__init__.py` imports it.)
+- The map said `click.prompt` is at line 138 of `termui.py`. That is where the first of its three declarations starts, so I count it as right.
+- The other four, all exceptions, had the right lines.
 
 The second look was not perfect either. It gave line 31 for `get_current_context`.
 

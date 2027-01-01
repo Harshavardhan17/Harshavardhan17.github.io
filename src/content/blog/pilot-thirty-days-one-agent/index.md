@@ -10,18 +10,18 @@ order: 0
 
 *Most people in that spot open a framework's quickstart. Three lines later something impressive happens, and the interesting part — the loop, the decision about what to send, the thing that goes wrong at scale — happened inside a function you never opened. That is not your fault. Almost everything written about agents demonstrates a library, so what it teaches is vocabulary rather than mechanism.*
 
-*This is a thirty-day path to closing that gap. One concept a day, each one built by hand before any framework touches it, all of it assembling into a single real tool by the end. You will write the agent loop before you use a framework that hides it, and by the time you do adopt one you will be able to say what it is doing for you.*
+*This is a thirty-day path to closing that gap. One concept a day, the first week built by hand before any framework touches it, all of it assembling into a single real tool by the end. You will write the agent loop before you use a framework that hides it, and by the time you do adopt one you will be able to say what it is doing for you.*
 
 ---
 
 ## The Short Version
 
-- **Thirty days, one concept each**, from a bare model call to a production-shaped agent with evaluation and cost control.
-- Everything is built **by hand first**. Week one uses no SDK and no framework — forty lines of Python over raw HTTP.
+- **Thirty days, one concept each**, from a bare model call to a working agent with a small evaluation and a cost limit.
+- **Week one is built by hand first.** It uses no SDK and no framework — forty lines of Python over raw HTTP.
 - It all assembles into one real tool: **cartographer**, an agent that reads a codebase you have never seen and tells you where to start.
 - Every day ships **build instructions you can follow**, and the code is public: [github.com/Harshavardhan17/cartographer](https://github.com/Harshavardhan17/cartographer).
 - Every model call runs on a **free tier**. Following along costs nothing.
-- Day 25 scores the finished agent against repositories with **known-good answers**. If it turns out to be bad at this, that is the post.
+- Day 25 scores the agent's maps against answers **computed from the source** of a repository. It did not notice when I made the agent weaker, and that is the post.
 
 ---
 
@@ -33,21 +33,21 @@ So this series builds a single tool across all thirty days, chosen because it fi
 
 **cartographer** points at a repository you have never seen and returns an onboarding map: where execution actually begins, which small fraction of the files carry the system, one data path traced end to end, and where your first change would go. Everyone who has joined a team knows the week this replaces.
 
-It is a good teacher because of one property: **a repository does not fit**. A mid-sized open-source project runs to several million tokens, the chunks of text a model reads and is billed by. There is no context window, the most one request can hold, large enough, no prompt clever enough, and no bigger model next year that makes it go away. The agent must decide what to read.
+It is a good teacher because of one property: **a repository is too big to send again and again**. A mid-sized open-source project runs to several million tokens, the chunks of text a model reads and is billed by. The library used in this series is smaller, about 481,000 tokens, and some models can take that much in one request (the most one request can hold is called the context window). But an agent makes many requests, and each one sends everything again. So the agent should still decide what to read.
 
 That single constraint turns every concept in the curriculum from a demonstration into a necessity. Tool calling becomes the only way in. Retrieval stops being a stage you were told to add. Cost control becomes arithmetic. You meet each idea at the moment you need it, which is the only way any of it sticks.
 
-It has a second useful property: **there is a right answer**. Point it at a codebase you know well and you can check the map, which is what makes a real evaluation possible on Day 25 instead of a vibe-based "seems to work".
+It has a second useful property: **there is a right answer**. Point it at a codebase you know well and you can check the map, which is what makes a small evaluation possible on Day 25.
 
 ## What you will build, week by week
 
-**Week one: the model, with nothing in front of it.** The agent loop in about forty lines of Python over raw HTTP, with no SDK and no agent library. You will handle the field that separates a finished answer from a truncated one, build conversation memory by hand and see why "memory" is a misleading word, do the token arithmetic that governs every design decision later, make the model return typed records instead of prose, and hand-roll tool calling so you have seen exactly what crosses the wire. By Friday you have a working agent and a clear list of everything wrong with it.
+**Week one: the model, with nothing in front of it.** The agent loop in about forty lines of Python over raw HTTP, with no SDK and no agent library. You will build conversation memory by hand and see why "memory" is a misleading word, do the token arithmetic that governs every design decision later, make the model return typed records instead of prose, and hand-roll tool calling so you have seen exactly what crosses the wire. By Friday you have a working agent and a clear list of everything wrong with it.
 
-**Week two: MCP.** The protocol that lets any editor or client talk to your agent instead of it living inside one script. This is a good moment to learn it, because MCP removed its initialization handshake and protocol-level sessions in the [2026-07-28 revision](https://modelcontextprotocol.io/specification/2026-07-28/changelog) — which means a large share of what is currently written about how MCP works describes a protocol that no longer exists. You will learn the version that is true today, build a server worth keeping, and handle the security question that arrives the moment an agent reads code it did not write.
+**Week two: MCP.** A protocol that lets other programs, such as an editor, talk to your agent instead of it living inside one script. This is a good moment to learn it, because MCP removed its initialization handshake and protocol-level sessions in the [2026-07-28 revision](https://modelcontextprotocol.io/specification/2026-07-28/changelog) — which means a large share of what is currently written about how MCP works describes a protocol that no longer exists. You will learn the version that is true today, build a server worth keeping, and handle the security question that arrives the moment an agent reads code it did not write.
 
-**Week three: LangGraph, and why a loop is not enough.** Reading a codebase is not a pipeline. You read a file, fail to understand it, and go back for more context — that is a cycle, and a cycle is the thing a chain cannot express. You will also add the two features that turn a script into software: surviving a crash four thousand files into a scan, and stopping to ask a human before doing something consequential.
+**Week three: LangGraph, and why a loop is not enough.** Reading a codebase is not a pipeline. You read a file, fail to understand it, and go back for more context — that is a cycle, and a cycle is the thing a chain cannot express. You will also add the two features that turn a script into software: continuing after a crash in the middle of a scan, and stopping to ask a human before doing something consequential.
 
-**Week four: the half that decides whether it is real.** Memory as three separate problems rather than one word. Retrieval as a tool the agent chooses to call. An evaluation set with known-good answers, so "did it get worse?" has an answer. Tracing, cost routing, and the seven ways this breaks in production: the part most tutorials skip.
+**Week four: the half that decides whether it is real.** Memory as three separate problems rather than one word. Retrieval as a tool the agent chooses to call. A small evaluation with computed answers, and what it can and cannot say about "did it get worse?". Tracing, a cost limit, and seven failures from my own runs that raised no error.
 
 ## How to follow along
 
@@ -63,9 +63,9 @@ You do not need prior agent experience. If agents are new to you, read the prime
 
 **Nothing gets described that has not been built.** The code ships before the post does. When something does not work, that is the post, and there will be several, because thirty days of building something hard is not thirty days of wins.
 
-**No invented numbers.** Any claim about accuracy comes from the Day 25 evaluation, against repositories with known-good answers, with the methodology published alongside it. Where a figure is illustrative, the sentence will say so.
+**No invented numbers.** Any claim about accuracy comes from a recorded run that was checked against the source, and the post says how. Where a figure is illustrative, the sentence will say so.
 
-Tomorrow: the forty-line agent, and why your first one should not be a framework.
+Next, on Day 01: the forty-line agent, and why your first one should not be a framework.
 
 ---
 

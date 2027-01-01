@@ -132,7 +132,7 @@ One word, inside a page of bookkeeping: an id, the model name, the finish reason
 
 > **Common mistake.** Treating a fluent answer as a checked one. The model produces what is *likely*, not what is *verified*, so when it does not know, it still produces something likely. A confident, plausible, wrong answer is **hallucination**. No prompt removes it entirely. **Grounding**, making the model answer from text you gave it, reduces it.
 
-**Why it matters for agents.** Everything an agent does is built from this call, and grounding is why cartographer, the agent this series builds, only cites code it has read off disk.
+**Why it matters for agents.** Everything an agent does is built from this call, and grounding is why cartographer, the agent this series builds, reads code from disk before it writes about it. It can still name code it never opened: Day 17 shows that.
 
 ## Idea 2: Tokens are the unit everything is measured in
 
@@ -180,7 +180,7 @@ Add a second 60-token file and the input alone is 145: it does not fit, and the 
 
 > **Common mistake.** Thinking a better prompt fixes a full window. The problem is arithmetic, so the fix is sending less: a slice instead of the whole file, a summary, only the files that matter. Chat apps may quietly drop your oldest messages to make room, which is why a very long chat seems to forget its start.
 
-**Why it matters for agents.** A real codebase is far bigger than any page, so an agent that reads code must choose what goes on it. That choice is most of what this series builds.
+**Why it matters for agents.** A real codebase is bigger than many pages, and the page is sent again with every request. So an agent that reads code must choose what goes on it. That choice is most of what this series builds.
 
 ## Idea 4: The model remembers nothing
 
@@ -388,7 +388,7 @@ Every later post defines its terms again, in this wording.
 | Retrieval | Fetching only the relevant text, so it fits on the page | Day 23 |
 | Eval | A repeatable test of the agent's answers | Day 25 |
 | Trace | A record of every call and tool run in one agent run | Day 26 |
-| Guardrail | A limit on what the agent is allowed to do | Day 29 |
+| Guardrail | A limit on what the agent is allowed to do | Days 28 and 29 |
 
 And a translation for what you will read elsewhere:
 

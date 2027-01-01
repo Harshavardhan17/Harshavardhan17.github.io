@@ -137,11 +137,11 @@ def read_symbol(path: str, name: str) -> str:
 
 Then it met click, which declares `main` three times: two `@overload` stubs for type checkers, then the real one. My index lists all three under one name, so the "ambiguous" message offered the same name three times, an instruction nobody can follow. The model tried it again on the next turn, got the same answer, then gave up and read the line range from the outline with `read_file`. Seven of its 50 `read_symbol` calls ended this way.
 
-My tests never caught it, because my sample file has no overloads. I have left the bug in and listed it in the README, so the code tagged today is the code I measured. The repair is to offer line ranges when names repeat.
+My tests never caught it, because my sample file has no overloads. I have left the bug in and listed it in the README, so the code tagged today is the code I measured. (It is still there on Day 30.) The repair is to offer line ranges when names repeat.
 
 ## Measure it, and stop the leak first
 
-The baseline is yesterday's click run. The new run used the same commit, model and sampling config, with one variable: `CARTOGRAPHER_TOOLSET`, which is `coarse` for the old pair of tools and `symbol` for the new four. Before you trust the comparison, close the leak.
+The baseline is the click run of Day 07. The new run used the same commit, model and sampling config, with one variable: `CARTOGRAPHER_TOOLSET`, which is `coarse` for the old pair of tools and `symbol` for the new four. Before you trust the comparison, close the leak.
 
 ```python
 def test_dispatch_refuses_a_tool_the_current_toolset_does_not_advertise(

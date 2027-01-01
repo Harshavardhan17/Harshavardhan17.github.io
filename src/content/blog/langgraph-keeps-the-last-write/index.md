@@ -50,7 +50,7 @@ I then did the same with two real explorations of click 8.5.0, on a free model. 
 
 One file was read by both. The plain key had lost the other four from step one, including the project's README.
 
-I caused this. My real graph has no key that two steps write yet. But tomorrow it gets a step that goes back and reads more, and this is what would have happened.
+I caused this. My real graph has no key that two steps write yet. But on Day 17 it gets a step that goes back and reads more, and this is what would have happened.
 
 There is one case where LangGraph does stop you. If two steps run **at the same time** and write a key with no reducer, it raises `InvalidUpdateError`. One after the other, it says nothing.
 

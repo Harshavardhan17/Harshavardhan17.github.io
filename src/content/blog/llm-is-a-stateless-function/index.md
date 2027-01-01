@@ -60,7 +60,7 @@ The second append is the line people drop, and its failure mode is worse than no
 
 Making both appends the responsibility of one function is not style. It removes the state where only half the exchange got recorded.
 
-Around `turn`, the rest of `src/cartographer/agent.py` changes less than you would expect. Yesterday's template goes, replaced by `SYSTEM`, the system message that opens every list and tells the model it is mapping a repository one file at a time and should refer back to earlier files by name. `ask` keeps its body but now takes the whole list and sends it as the `messages` field, so it no longer decides what the model sees. `main` turns every path on the command line into one turn, then asks a closing question that only a model holding every earlier file can answer: which would you read first? `tests/test_agent.py` is replaced by a test that swaps `ask` for a fake and asserts both the order of roles and that the second call saw four messages. [Today's dev notes](https://github.com/Harshavardhan17/cartographer/blob/main/docs/devnotes/day-02.md) walk through every line.
+Around `turn`, the rest of `src/cartographer/agent.py` changes less than you would expect. The template from Day 01 goes, replaced by `SYSTEM`, the system message that opens every list and tells the model it is mapping a repository one file at a time and should refer back to earlier files by name. `ask` keeps its body but now takes the whole list and sends it as the `messages` field, so it no longer decides what the model sees. `main` turns every path on the command line into one turn, then asks a closing question that only a model holding every earlier file can answer: which would you read first? `tests/test_agent.py` is replaced by a test that swaps `ask` for a fake and asserts both the order of roles and that the second call saw four messages. [Today's dev notes](https://github.com/Harshavardhan17/cartographer/blob/main/docs/devnotes/day-02.md) walk through every line.
 
 ## Your agent has exactly one piece of state
 
@@ -82,7 +82,7 @@ Now the part that gets expensive. Every call carries the whole array, so you pay
 
 If each turn adds roughly *T* tokens, the chunks of text a model reads and bills by, the *n*th request carries about *nT* input tokens, and the run as a whole costs *T·n(n+1)/2*. Ten turns is fifty-five turns' worth of input. Twenty turns is two hundred and ten. The curve is a triangle, and you are billed for its area.
 
-For a chat assistant that is survivable, because a turn is a sentence. For an agent reading source files, each turn is an entire file, so *T* is enormous and the triangle gets frightening at single-digit *n*. That is a measurement problem before it is a design problem, which is what tomorrow is about.
+For a chat assistant that is survivable, because a turn is a sentence. For an agent reading source files, each turn is an entire file, so *T* is enormous and the triangle gets frightening at single-digit *n*. That is a measurement problem before it is a design problem, which is what Day 03 is about.
 
 There are three honest strategies, and they trade against each other:
 

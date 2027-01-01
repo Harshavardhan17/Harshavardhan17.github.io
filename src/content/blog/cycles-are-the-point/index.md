@@ -22,7 +22,7 @@ order: 19
 - **"Stop when nothing is open" is a goal, not a limit.** The model writes the map, so it can keep something open forever.
 - **Count two things yourself:** how many times it went back, and how many requests it made.
 - **LangGraph has its own limit**, but when it fires you get an error and no map.
-- **I checked whether going back helped.** Wrong line numbers were corrected. Wrong names were not, and they spread.
+- **I checked whether going back helped.** Most wrong line numbers were corrected. The names had been right already.
 - **Look at the data before you fix something.** My first idea for long maps would have limited the wrong list.
 
 ---
@@ -90,18 +90,18 @@ So the limit is on findings: at most 20. I sent the same notes again, once. The 
 
 I planned three real runs on click, on a free model, and repeated none. I compared every name and line with click's source code.
 
-**From the map saved on Day 16.** Day 17 had found three wrong names in it, two of them with wrong lines as well. After going back and writing the map again:
+**From the map saved on Day 16.** Day 17 had found two wrong lines in it. In the whole map there were four. After going back and writing the map again:
 
 | | Before | After |
 |---|---|---|
 | `click.echo` | line 70 | line 252, correct |
 | `click.get_current_context` | line 42 | line 20, correct |
 | Symbols with a wrong line | 4 of 35 | 1 of 30 |
-| Names with a `click.` that is not in the file | 7 of 35 | **30 of 30** |
+| Names written with a leading `click.` | 7 of 35 | 30 of 30 |
 
-The lines were fixed. The names were not. The model now wrote every name that way.
+The lines were fixed, except one. The model now wrote every name with `click.` in front. That is how a user of the library writes them, so I do not count it as wrong. One of the 30, `click.Exit`, is not offered to users under that name.
 
-**A fresh scan.** Its first map named 12 symbols in three files it had not read. It went back once, read them, and stopped as `done`. But all 34 names and lines in that first map were already right. The second map had 37 symbols, and 4 of them had the wrong prefix.
+**A fresh scan.** Its first map named 12 symbols in three files it had not read. It went back once, read them, and stopped as `done`. But all 34 names and lines in that first map were already right. The second map had 37 symbols, and all of those names and lines were right too.
 
 So the loop did what I built it for: every file the map names has now been read. That is not the same as a better map.
 
