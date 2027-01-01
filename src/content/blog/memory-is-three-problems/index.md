@@ -1,7 +1,7 @@
 ---
 title: "Day 22: Memory is three different problems. Stop calling it one"
 description: "I gave my agent notes about a library it had already explored: which files it had opened, and which parts."
-pubDate: 2027-01-02
+pubDate: 2027-01-01
 heroImage: ./cover-day-22.png
 day: "22"
 order: 23

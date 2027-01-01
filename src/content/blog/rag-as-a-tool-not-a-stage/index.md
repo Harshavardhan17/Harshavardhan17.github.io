@@ -1,7 +1,7 @@
 ---
 title: "Day 23: Retrieval should be a tool, not a stage"
 description: "How do you find every place that calls a function named echo?"
-pubDate: 2027-01-02
+pubDate: 2027-01-01
 heroImage: ./cover-day-23.png
 day: "23"
 order: 24

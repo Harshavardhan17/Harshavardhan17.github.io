@@ -1,7 +1,7 @@
 ---
 title: "Day 25: Evals: how do you know your agent got worse?"
 description: "I made my agent worse on purpose."
-pubDate: 2027-01-02
+pubDate: 2027-01-01
 heroImage: ./cover-day-25.png
 day: "25"
 order: 26

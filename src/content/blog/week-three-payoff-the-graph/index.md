@@ -1,7 +1,7 @@
 ---
 title: "Day 21: The whole explorer, rebuilt as a graph with an approval gate"
 description: "I asked my MCP server to map a library."
-pubDate: 2027-01-02
+pubDate: 2027-01-01
 heroImage: ./cover-day-21.png
 day: "21"
 order: 22

@@ -1,7 +1,7 @@
 ---
 title: "Day 24: I split one repository between five agents. Count the edges first"
 description: "I gave one Python library to five agents, one folder each."
-pubDate: 2027-01-02
+pubDate: 2027-01-01
 heroImage: ./cover-day-24.png
 day: "24"
 order: 25
